@@ -222,7 +222,8 @@ class ChromiumBrowserManager:
 
         if self.playwright:
             self.playwright.stop()
-
+# Backward compatibility for existing FastAPI endpoints
+EdgeBrowserManager = ChromiumBrowserManager
 
 # ============================================================
 # 7. SAP ACCENTURE SSO AUTHENTICATION
