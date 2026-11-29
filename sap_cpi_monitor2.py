@@ -40,7 +40,7 @@ CPI_BASE_URL = (
 
 API_URL = f"{CPI_BASE_URL}/api/v1/MessageProcessingLogs"
 
-PROFILE_DIR = Path("./sap_edge_profile").resolve()
+PROFILE_DIR = Path("./sap_chromium_profile").resolve()
 OUTPUT_DIR = Path("./reports").resolve()
 
 TIMEZONE = ZoneInfo("Asia/Kolkata")
@@ -182,7 +182,7 @@ def calculate_duration(start, end):
 # 6. EDGE BROWSER MANAGER
 # ============================================================
 
-class EdgeBrowserManager:
+class ChromiumBrowserManager:
 
     def __init__(self):
 
@@ -192,14 +192,13 @@ class EdgeBrowserManager:
 
     def start(self):
 
-        LOGGER.info("Launching Microsoft Edge...")
+        LOGGER.info("Launching Chromium...")
 
         self.playwright = sync_playwright().start()
 
         self.context = (
             self.playwright.chromium.launch_persistent_context(
                 user_data_dir=str(PROFILE_DIR),
-                channel="msedge",
                 headless=False,
                 no_viewport=True,
                 args=["--start-maximized"]
@@ -216,7 +215,7 @@ class EdgeBrowserManager:
 
     def stop(self):
 
-        LOGGER.info("Closing Microsoft Edge...")
+        LOGGER.info("Closing Chromium...")
 
         if self.context:
             self.context.close()
@@ -355,7 +354,7 @@ class SAPAuthentication:
             timeout=60000
         )
 
-        # If the persistent Edge profile already has a valid session,
+        # If the persistent Chromium profile already has a valid session,
         # avoid unnecessary login steps.
         if self._verify_api_session():
             LOGGER.info("Existing SAP session is already valid.")
@@ -1206,7 +1205,7 @@ def generate_excel_report(
 
 def main():
 
-    browser_manager = EdgeBrowserManager()
+    browser_manager = ChromiumBrowserManager()
 
     try:
 
@@ -1234,7 +1233,7 @@ def main():
         print("\nMonitoring completed successfully.")
         print("Excel report:", output_file)
 
-        input("\nPress ENTER to close Microsoft Edge...")
+        input("\nPress ENTER to close Chromium...")
 
     except Exception as error:
 
